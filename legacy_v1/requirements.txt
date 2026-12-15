@@ -1,0 +1,13 @@
+# ConvGuard proof-of-concept -- runtime dependencies.
+#
+# The core, the classifier fallback, the CLI and the test-suite use ONLY the
+# Python standard library, so the demo runs with an empty environment.
+#
+# Optional:
+#   * A local Ollama server (https://ollama.com, free and open source) plus an
+#     open-weight model (e.g. `ollama pull llama3.2`) enables the LLM-backed
+#     classifier stage. Set CONVGUARD_USE_LLM=1 to turn it on. No API key,
+#     no paid service, nothing leaves the machine.
+#
+# Report generation only:
+python-docx>=1.1.0

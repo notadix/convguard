@@ -1,0 +1,16 @@
+services:
+  convguard:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      OLLAMA_HOST: "http://host.docker.internal:11434"
+      CONVGUARD_DATA: /data
+    volumes:
+      - convguard-data:/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+volumes:
+  convguard-data:
